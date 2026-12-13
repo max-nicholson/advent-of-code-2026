@@ -36,6 +36,7 @@ fn main() -> anyhow::Result<()> {
         2 => day2::solve(input)?,
         3 => day3::solve(input)?,
         4 => day4::solve(input)?,
+        5 => day5::solve(input)?,
         _ => anyhow::bail!("expected day between 1 and 12, got {}", args.day),
     }
 
