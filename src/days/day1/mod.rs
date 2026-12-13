@@ -1,4 +1,3 @@
-use std::cmp::Reverse;
 use std::collections::HashMap;
 
 pub fn solve(input: String) -> anyhow::Result<()> {
@@ -14,13 +13,23 @@ pub fn solve(input: String) -> anyhow::Result<()> {
             acc
         });
 
-    let mut most_frequent_containers: Vec<_> = count_by_container_id.into_iter().collect();
+    let mut sorted_count_by_container_id: Vec<_> = count_by_container_id.into_iter().collect();
 
-    most_frequent_containers.sort_by_key(|a| Reverse(a.1));
+    sorted_count_by_container_id.sort_by_key(|a| a.1);
 
     println!(
         "part 1: {}",
-        most_frequent_containers
+        sorted_count_by_container_id
+            .iter()
+            .rev()
+            .take(3)
+            .fold(1usize, |acc, (container_id, _)| acc
+                * *container_id as usize)
+    );
+
+    println!(
+        "part 2: {}",
+        sorted_count_by_container_id
             .iter()
             .take(3)
             .fold(1usize, |acc, (container_id, _)| acc
