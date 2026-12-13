@@ -1,5 +1,7 @@
 use std::{str::FromStr, string::ParseError};
 
+use itertools::Itertools as _;
+
 struct Barcode {
     inner: Vec<char>,
 }
@@ -51,7 +53,7 @@ impl Barcode {
     }
 }
 
-fn parse_barcodes(input: String) -> anyhow::Result<Vec<Barcode>> {
+fn parse_barcodes(input: &str) -> anyhow::Result<Vec<Barcode>> {
     Ok(input
         .lines()
         .map(|line| line.parse::<Barcode>())
@@ -59,14 +61,21 @@ fn parse_barcodes(input: String) -> anyhow::Result<Vec<Barcode>> {
 }
 
 pub fn solve(input: String) -> anyhow::Result<()> {
-    let barcodes = parse_barcodes(input)?;
-
     println!(
         "part 1: {}",
-        barcodes
+        parse_barcodes(&input)?
             .iter()
             .map(|b| b.instructions_to_reprint())
             .sum::<usize>()
+    );
+
+    println!(
+        "part 2: {}",
+        input
+            .lines()
+            .join("")
+            .parse::<Barcode>()?
+            .instructions_to_reprint()
     );
 
     Ok(())
@@ -77,7 +86,7 @@ mod test {
     use super::*;
 
     #[test]
-    fn test_cost_to_reprint() {
+    fn test_cost_to_reprint_barcodes() {
         assert_eq!(
             parse_barcodes(
                 "rgbrgbrgbr
@@ -86,13 +95,23 @@ o??v???y
 ??bg?v??
 ??b?????
 ???"
-                .to_string()
             )
             .unwrap()
             .iter()
             .map(|b| b.instructions_to_reprint())
             .collect::<Vec<usize>>(),
             [3, 2, 5, 4, 1, 1]
+        )
+    }
+
+    #[test]
+    fn test_cost_to_reprint_barcode() {
+        assert_eq!(
+            "rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r"
+                .parse::<Barcode>()
+                .unwrap()
+                .instructions_to_reprint(),
+            16
         )
     }
 }
