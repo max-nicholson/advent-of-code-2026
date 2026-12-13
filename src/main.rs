@@ -34,6 +34,7 @@ fn main() -> anyhow::Result<()> {
     match args.day {
         1 => day1::solve(input)?,
         2 => day2::solve(input)?,
+        3 => day3::solve(input)?,
         _ => anyhow::bail!("expected day between 1 and 12, got {}", args.day),
     }
 
